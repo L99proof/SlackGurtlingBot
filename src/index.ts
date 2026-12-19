@@ -23,10 +23,11 @@ const app = new App({
             await respond("did you know I say burger to any message saying burger alongside welcoming people?")
         }
     });
-    app.event("message", async ({ event, say}) => {
-        if (event.channel === process.env.TEST_CHANNEL_ID) {
+    app.message("burger", async ({ message, say}) => {
+        if (message.channel === process.env.TEST_CHANNEL_ID) {
             await say("burger")
-        }
+            
+    }
     });
 
     await app.start(process.env.PORT || 3000);
